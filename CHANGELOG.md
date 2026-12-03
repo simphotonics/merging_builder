@@ -1,15 +1,18 @@
+## 1.1.3
+- Fixed bug where `MergingBuilder` and `StandaloneBuilder` would write output
+  even when the generated content is empty.
 
-# 1.1.2
-- Updated dependencies. 
+## 1.1.2
+- Updated dependencies.
 
-# 1.1.1
+## 1.1.1
 - Removed dependency on `lazy_memo`.
 
-# 1.1.0
+## 1.1.0
 - Requires Dart SDK ^3.13.0
 - Updated docs and dependencies.
 
-# 1.0.0
+## 1.0.0
 - Requires analyser ^14.1.0.
 
 ## 0.3.2

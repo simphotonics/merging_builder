@@ -49,7 +49,7 @@ abstract class SyntheticBuilder({
   /// after adding the header and footer.
   ///
   /// The final output is formatted using the
-  /// function provided as constructor argument for `formatter`.
+  /// function provided as constructor argument for [formatter].
   String arrangeContent(String source, {String generatedBy = ''}) {
     // Add header to buffer.
     // Expand header:

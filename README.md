@@ -53,6 +53,9 @@ generates output that is written to [researchers.dart].
 [`MergingBuilder`][MergingBuilder] must be specified using the notation
 available for *synthetic input*. For example, `"$lib$"` indicates that the
 input files are located in the folder `lib` or a subfolder thereof.
+Note: The key of the map entry `build_extensions` must match the builder
+parameter `buildLocation`
+(which defaults to [`BuildLocation.lib`][BuildLocation]).
     ```Yaml
     builders:
       add_names_builder:
@@ -74,7 +77,8 @@ input files are located in the folder `lib` or a subfolder thereof.
 The following steps are performed in the package that is using the custom builder:
 
 1. Add dependencies: Add the custom builder package and
-[`build_runner`][build_runner] as a *dev_dependencies* in the file `pubspec.yaml`.
+[`build_runner`][build_runner] as a *dev_dependencies* in your `pubspec.yaml`
+file.
 
 2. Builder configuration: Add the builder to the list of known builders
 and configure the available options (thus overwriting the default values).
@@ -172,6 +176,8 @@ Please file feature requests and bugs at the [issue tracker].
 [build_runner]: https://pub.dev/packages/build_runner
 
 [builder.dart]: https://github.com/simphotonics/merging_builder_example/blob/researcher_builder/lib/builder.dart
+
+[BuildLocation]: https://pub.dev/documentation/merging_builder/latest/merging_builder/BuildLocation.html
 
 [Elements]: https://pub.dev/documentation/analyzer/latest/dart_element_element/dart_element_element-library.html
 
