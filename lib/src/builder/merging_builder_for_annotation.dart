@@ -56,16 +56,17 @@ class MergingBuilderForAnnotation<T, A> extends MergingBuilder
       await buildStep.writeAsString(
         output,
         formatter(
-        emit(
-          source: source,
-          header: header,
-          generatedBy: generatedBy.replaceAll(
-            '*',
-            generator.runtimeType.toString(),
+          emit(
+            source: source,
+            header: header,
+            generatedBy: generatedBy.replaceAll(
+              '*',
+              generator.runtimeType.toString(),
+            ),
+            footer: footer,
           ),
-          footer: footer,
+          uri: output.uri,
         ),
-        uri: output.uri)
       );
     }
   }

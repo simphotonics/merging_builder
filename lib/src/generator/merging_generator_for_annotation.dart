@@ -5,7 +5,7 @@ import 'package:build/build.dart' show BuildStep;
 import 'package:source_gen/source_gen.dart';
 
 /// Generic class that extends [GeneratorForAnnotation].
-/// 
+///
 /// [T] is a generic type and [A] is the type of an annotation.
 abstract class const MergingGeneratorForAnnotation<T, A>()
     extends GeneratorForAnnotation<A> {

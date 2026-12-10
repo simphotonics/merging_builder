@@ -1,4 +1,4 @@
 class const Annotation();
 
-/// A sample annotation. 
+/// A sample annotation.
 const annotation = Annotation();
