@@ -10,20 +10,17 @@ when building and maintaining a large number of data models,
 data access object, widgets, etc.
 
 The premise of *source code generation* is that we can specify
-(hopefully few) details and flesh out the rest of the classes,
+few details and flesh out the rest of the classes,
 and methods during the build process.
 
 The library [`merging_builder`][merging_builder]
-includes the following (synthetic input) builder classes:
+includes the following builder classes:
 
-* [`MergingBuilder`][class-merging-builder] reads *several input files* and writes
+* Merging builders read *several input files* and write
 merged output to *one output file* to a custom location.
 
-* [`StandaloneBuilder`][StandaloneBuilder] reads input files and
-writes output files to a custom location. In this context, *standalone*
-means the output files may be written to a *custom folder* and
-not only the *extension* but the *name* of the output file can
-be configured (as opposed to using part files).
+* Group builders read input files and
+write output files to a custom location.
 
 
 ## Usage
@@ -38,24 +35,28 @@ To set up a build system the following steps are required:
 
 ### 1. Builder Package Setup
 
-1. Get dependencies: Include [`merging_builder`][merging_builder], [`build`][build] as *dependencies* in the file `pubspec.yaml`. In the [example] mentioned here, the generator also requires the packages [`analyzer`][analyzer] and [`source_gen`][source_gen].
+1. Include [`merging_builder`][merging_builder],
+[`build`][build], and [`source_gen`][source_gen]
+as *dependencies* in the file `pubspec.yaml` (see [example]).
 
-2. Create a generator: Create a custom generator that extends [`MergingGenerator`][MergingGenerator].
-In the [example], `generateItemForAnnotatedElement` reads a list of strings
-while `generateMergedContent` merges the data and
-generates output that is written to [researchers.dart].
+2. Create a custom generator that extends either `GeneratorForAnnotation`,
+`GeneratorForAsset`, `MergingGenerator`, or `MergingGeneratorForAnnotion`.
 
-3. Create a builder: Create an instance of [`MergingBuilder`][MergingBuilder]. Following the example of [`source_gen`][source_gen], builders are typically placed in a file called: `builder.dart` located in the `lib` folder of the builder package.
-   * Input sources may be specified using wildcard characters supported by [`Glob`][Glob].
-   * The builder definition includes the default values of the *options* `input_files`, `output_file`, `header`, `footer`, and `sort_assets`. These options can be overwritten by the user of the builder by specifying them explicitly in the file `build.yaml`  located  in the package `researcher` (see step 1 in section [User Package Setup](#1-builder-package-setup)).
+3. Define a custom builder.
+   Following the example of [`source_gen`][source_gen],
+   builders are typically placed in a file called: `builder.dart`
+   located in the `lib` folder of the builder package.
+   * Merging builders may specify input using the wildcard characters `*`.
+   * Group builders may specify input using the group capture notation `{{}}`.
+   * The builder definition includes default options (
+    that can be overwritten by the user of the builder by specifying
+    them explicitly in their local file `build.yaml`).
 
 4. Add a builder configuration:  The build extensions for
-[`MergingBuilder`][MergingBuilder] must be specified using the notation
+merging builders must be specified using the notation
 available for *synthetic input*. For example, `"$lib$"` indicates that the
 input files are located in the folder `lib` or a subfolder thereof.
-Note: The key of the map entry `build_extensions` must match the builder
-parameter `buildLocation`
-(which defaults to [`BuildLocation.lib`][BuildLocation]).
+
     ```Yaml
     builders:
       add_names_builder:
@@ -113,12 +114,14 @@ A sample `build.yaml` file is shown below.
    # dart run build_runner build --delete-conflicting-outputs --verbose
    ```
 
-## Merging Builder
+## Merging Builders
 
-[`MergingBuilder`][MergingBuilder] reads *several input files* and writes merged output to *one output file*.
-The builder provides the option to sort the input files in reverse topological order.
-If the input file `a.dart` includes file `b.dart` then `a.dart` will be listed *after* `b.dart`.
-
+Builders extending [`MergingBuilder`][MergingBuilder]
+read *several input files* and writes merged output to *one output file*.
+These builders provides the option to sort and build
+the input files in reverse topological order.
+If the input file `a.dart` includes file `b.dart`
+then `a.dart` will be listed *after* `b.dart`.
 This option may be useful when
 generating code that needs to list variables or call functions in order
 of dependence.
@@ -127,41 +130,30 @@ To enable topological sorting set the constructor parameter
 input files must not include each other directly or indirectly.
 
 A conventional builder typically calls the generator method `generate` from within
-its `build` method to retrieve the generated source-code. [`MergingBuilder`][MergingBuilder]
+its `build` method to retrieve the generated source-code.
+
+[`MergingBuilder`][MergingBuilder]
 calls the [`MergingGenerator`][MergingGenerator] method `generateStream`.
 It allows the generator to pass a stream of data-type `T` to the builder,
-one stream item for each annotated element processed to the generator method `generateStreamItemForAnnotatedElement`.
+one stream item for each input file (respectively for each annotated element
+in the case of generators extending `MergingGeneratorForAnnotation`.
 
-The private builder method `_combineStreams` combines the streams received for each processed input file and calls the generator method `generateMergedContent`.
-As a result, this method has access to all stream items of type `T` generated f
-or each element annotated with an annotation of type `A` in each input file.
-It is the task of this method to generate the *merged* source-code output.
 
-The figure below shows the flow of data between the builder and the generator.
-The data type is indicated by the starting point of the connectors. Dotted connectors represent a stream of data.
+## Group Builders
 
-![Directed Graph Image](https://github.com/simphotonics/merging_builder/raw/main/images/merging_builder_web.svg?sanitize=true)
-
-## Standalone Builder
-
-[`StandaloneBuilder`][StandaloneBuilder] allows reading one or several files
-and generates corresponding output files that are written to a custom location.
+Group builder allows specifying one of several input files
+and generate corresponding output files for each input file.
 
 The input file path (constructor parameter `inputFiles`) may include
-wild-card notation supported by [`Glob`][Glob].
-
-Output files are specified using the custom symbol
-`(*)`. For example, the output path `output\assistant_(*).dart` is interpreted
-such that `(*)` is replaced with the input file name (excluding the file extension).
+the group capture notation `{{}}`. If it does, then `outputFiles` must also
+caputre exactly one group. For example, the input path `lib/input/{{}}.dart`
+and output path `lib/output/{{}}.dart` are interpreted such that each
+matching input file has a corresponding output file.
 For more details, see the file [`example\researcher_builder\builder.dart`][builder.dart].
-
-Note: For builders extending [`StandaloneBuilder`][StandaloneBuilder]
-it is recommended to initiate the build command
-from the root directory of the package the build is applied to.
 
 ## Examples
 
-For further information on how to use [`MergingBuilder`][MergingBuilder] see [example].
+For further information see [example].
 
 ## Features and bugs
 
@@ -187,8 +179,6 @@ Please file feature requests and bugs at the [issue tracker].
 
 [class-merging-builder]: https://github.com/simphotonics/merging_builder#class-merging-builder
 
-[class-standalone-builder]: https://github.com/simphotonics/merging_builder#class-standalone-builder
-
 [example]: https://github.com/simphotonics/merging_builder_example
 
 [DartObject]: https://pub.dev/documentation/analyzer/latest/dart_constant_value/DartObject-class.html
@@ -199,16 +189,10 @@ Please file feature requests and bugs at the [issue tracker].
 
 [Glob]: https://pub.dev/packages/glob
 
-[MergingBuilder]: https://pub.dev/documentation/merging_builder/latest/merging_builder/MergingBuilder-class.html
-
 [merging_builder]: https://pub.dev/packages/merging_builder
-
-[MergingGenerator]: https://pub.dev/documentation/merging_builder/latest/merging_builder/MergingGenerator-class.html
 
 [researchers.dart]: https://github.com/simphotonics/merging_builder_example/blob/main/researcher/lib/output/researchers.dart
 
 [source_gen]: https://pub.dev/packages/source_gen
 
 [source_gen_test]: https://pub.dev/packages/source_gen_test
-
-[StandaloneBuilder]: https://pub.dev/documentation/merging_builder/latest/merging_builder/StandaloneBuilder-class.html
