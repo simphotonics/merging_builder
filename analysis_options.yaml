@@ -11,6 +11,7 @@ linter:
     - camel_case_types
     - empty_container_bodies
     - initialize_in_field_declaration
+    - prefer_relative_imports
     - unnecessary_async
     - unnecessary_const_in_enum_constructor
     - unnecessary_primary_constructor_body
