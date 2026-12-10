@@ -1,3 +1,13 @@
+
+## 2.0.0
+ - Breaking changes:
+   * Removed `BuildLocation`, `SyntheticBuilder`, `StandaloneBuilder`.
+   * Added the builders: `GroupBuilder`, `GroupBuilderForAsset`,
+     `GroupBuilderForAnnotation`, `MergingBuilderForAsset`, and
+     `MergingBuilderForAnnotation`.
+  * Added the generators: `GeneratorForAsset`, `MergingGenerator`,
+  `MergingGeneratorForAnnotation`.
+
 ## 1.1.3
 - Fixed bug where `MergingBuilder` and `StandaloneBuilder` would write output
   even when the generated content is empty.
