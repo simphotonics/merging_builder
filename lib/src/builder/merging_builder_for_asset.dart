@@ -38,6 +38,9 @@ class MergingBuilderForAsset<T> extends MergingBuilder with SourceEmitter {
 
     final assets = await inputAssets(buildStep, sortLibraryAssets: sortAssets);
 
+    log.info('Found input non-libraries: ${assets.nonLibraryAssets}');
+    log.info('Found input libraries: ${assets.libraryAssets}');
+
     final source = await generator.generateMergedContent(
       _combineStreams(
         buildStep,

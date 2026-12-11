@@ -30,7 +30,7 @@ class MergingBuilderForAnnotation<T, A> extends MergingBuilder
   @override
   Future<void> build(BuildStep buildStep) async {
     log.info(
-      'buildStep for ${buildStep.inputId} |-> ${buildStep.allowedOutputs}',
+      'BuildStep for ${buildStep.inputId} |-> ${buildStep.allowedOutputs}',
     );
 
     if (hasInvalidInputOutput()) {
@@ -41,6 +41,8 @@ class MergingBuilderForAnnotation<T, A> extends MergingBuilder
       buildStep,
       sortLibraryAssets: sortAssets,
     )).libraryAssets;
+
+    log.info('Found input libraries: $libraryAssets');
 
     final source = await generator.generateMergedContent(
       _combineStreams(buildStep, libraryAssets),
