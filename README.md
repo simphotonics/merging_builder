@@ -37,14 +37,14 @@ To set up a build system the following steps are required:
 
 1. Include [`merging_builder`][merging_builder],
 [`build`][build], and [`source_gen`][source_gen]
-as *dependencies* in the file `pubspec.yaml` (see [example]).
+as *dependencies* in the file `pubspec.yaml`, see [example].
 
 2. Define a custom generator by extending one of the abstract classes: </br/>
 `GeneratorForAnnotation`,`GeneratorForAsset`, `MergingGenerator`,
  or `MergingGeneratorForAnnotation`.
 
 3. Builders are typically placed in a file named `builder.dart` located in
-   the folder `lib`. The builder definition includes default `BuilderOptions`
+   the folder `lib`. The builder definition includes default [`BuilderOptions`][BuilderOptions]
     that can be overwritten by the user of the builder by specifying
     them explicitly in their local file `build.yaml`.
 
@@ -99,7 +99,7 @@ as *dependencies* in the file `pubspec.yaml` (see [example]).
    ```
 4. Add a builder configuration:  The build extensions for
 merging builders must be specified using the notation
-available for *synthetic input*: lib/$lib$, package/$packge$,
+available for *synthetic input*: lib/$lib$, package/$package$,
 test/$test$, web/$web$.
 
     ```Yaml
@@ -120,7 +120,7 @@ test/$test$, web/$web$.
 
 ### 2. User Package Setup
 
-The following steps are performed in the package that is using the custom builder:
+The following steps are performed in the package that is using the custom builder.
 
 1. Add the custom builder package and
 [`build_runner`][build_runner] as a *dev_dependencies* in your `pubspec.yaml`
@@ -179,13 +179,12 @@ input files must *not* include each other directly or indirectly.
 
 ## Group Builders
 
-Group builder allows specifying one or several input files
+Group builders allow specifying one or several input files
 and generate corresponding output files for each input file.
 
 The input file path (builder constructor parameter `inputFiles`) may include
 one group capture construct `{{}}`. If it does, then `outputFiles` must also
-capture exactly one group. 
-For more details, see the file [`example\researcher_builder\builder.dart`][builder.dart].
+capture exactly one group.
 
 ## Examples
 
@@ -203,21 +202,9 @@ Please file feature requests and bugs at the [issue tracker].
 
 [build_runner]: https://pub.dev/packages/build_runner
 
-[builder.dart]: https://github.com/simphotonics/merging_builder_example/blob/researcher_builder/lib/builder.dart
-
-[BuildLocation]: https://pub.dev/documentation/merging_builder/latest/merging_builder/BuildLocation.html
-
-[Elements]: https://pub.dev/documentation/analyzer/latest/dart_element_element/dart_element_element-library.html
-
-[computeConstantValue()]: https://pub.dev/documentation/analyzer/latest/dart_element_element/VariableElement/computeConstantValue.html
-
-[ConstantReader]: https://pub.dev/documentation/source_gen/latest/source_gen/ConstantReader-class.html
-
-[class-merging-builder]: https://github.com/simphotonics/merging_builder#class-merging-builder
+[BuilderOptions]: https://pub.dev/documentation/build/latest/build/BuilderOptions-class.html
 
 [example]: https://github.com/simphotonics/merging_builder_example
-
-[DartObject]: https://pub.dev/documentation/analyzer/latest/dart_constant_value/DartObject-class.html
 
 [Generator]: https://pub.dev/documentation/source_gen/latest/source_gen/Generator-class.html
 
@@ -227,8 +214,6 @@ Please file feature requests and bugs at the [issue tracker].
 
 [merging_builder]: https://pub.dev/packages/merging_builder
 
-[researchers.dart]: https://github.com/simphotonics/merging_builder_example/blob/main/researcher/lib/output/researchers.dart
+[MergingBuilder]: https://pub.dev/documentation/merging_builder/latest/merging_builder/MergingBuilder-class.html
 
 [source_gen]: https://pub.dev/packages/source_gen
-
-[source_gen_test]: https://pub.dev/packages/source_gen_test
