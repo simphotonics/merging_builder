@@ -2,6 +2,9 @@
 ## 2.0.0
  - Breaking changes:
    * Removed `BuildLocation`, `SyntheticBuilder`, `StandaloneBuilder`.
+   * The replacement for `StandaloneBuilder` is `GroupBuilderForAnnotation`.
+     Note the group builders use group capture syntax `{{}}` instead of a `*`
+     wildcard, to match the corresponding entry in the file `build.yaml`.
    * Added the builders: `GroupBuilder`, `GroupBuilderForAsset`,
      `GroupBuilderForAnnotation`, `MergingBuilderForAsset`, and
      `MergingBuilderForAnnotation`.
