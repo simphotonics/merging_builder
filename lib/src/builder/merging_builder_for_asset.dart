@@ -32,9 +32,11 @@ class MergingBuilderForAsset<T> extends MergingBuilder with SourceEmitter {
       'allowed outputs: ${buildStep.allowedOutputs}',
     );
 
-    final assets = await inputAssets(buildStep, sortLibraryAssets: sortAssets);
+    if (hasInvalidInputOutput()) {
+      return;
+    }
 
-    await validateBuildAssets(buildStep);
+    final assets = await inputAssets(buildStep, sortLibraryAssets: sortAssets);
 
     final source = await generator.generateMergedContent(
       _combineStreams(

@@ -1,6 +1,8 @@
 import 'package:build/build.dart';
 import 'package:directed_graph/directed_graph.dart';
 import 'package:exception_templates/exception_templates.dart';
+import 'package:file/file.dart' show File;
+import 'package:file/local.dart';
 import 'package:glob/glob.dart';
 import 'package:path/path.dart' as path;
 
@@ -207,36 +209,18 @@ abstract class MergingBuilder({
     }
   }
 
-  /// Builds an [AssetId] graph and throws an error of type
-  /// `ErrorOf<SyntheticBuilder>` if any input files will be
-  /// over-written by output files.
-  Future<void> validateBuildAssets(BuildStep buildStep) async {
-    final graph = DirectedGraph<AssetId>.empty();
-    final inputAssets = <AssetId>{};
-    final outputAsset = outputId(buildStep);
-
-    await for (final inputAsset in buildStep.findAssets(Glob(inputFiles))) {
-      // Add graph edge
-      graph.addEdge(inputAsset, outputAsset);
-      inputAssets.add(inputAsset);
+  /// Returns `true` and adds a severe log message
+  ///  if any file in `Glob(` [inputFiles] `)` matches
+  /// [outputFile]. Returns `false` otherwise.
+  bool hasInvalidInputOutput() {
+    final inputGlob = Glob(inputFiles);
+    if (inputGlob.matches(outputFile)) {
+      log.severe(
+        'The input \'$outputFile\' '
+        'will be overwritten by the output \'$outputFile\'.',
+      );
+      return true;
     }
-
-    // Check that no input asset will be overwritten.
-    for (final inputAsset in inputAssets) {
-      if (graph.inDegreeMap[inputAsset]! > 0) {
-        // Find edge ending at inputAsset
-        for (final source in inputAssets) {
-          if (graph.edgeExists(source, inputAsset)) {
-            throw ErrorOf<MergingBuilder>(
-              message: 'Invalid builder configuration found.',
-              expectedState: 'Output files must not overwrite input files.',
-              invalidState:
-                  'Input file: $inputAsset is the output file of '
-                  '$source.',
-            );
-          }
-        }
-      }
-    }
+    return false;
   }
 }

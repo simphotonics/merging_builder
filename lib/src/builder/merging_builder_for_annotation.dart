@@ -33,12 +33,14 @@ class MergingBuilderForAnnotation<T, A> extends MergingBuilder
       'buildStep for ${buildStep.inputId} |-> ${buildStep.allowedOutputs}',
     );
 
+    if (hasInvalidInputOutput()) {
+      return;
+    }
+
     final libraryAssets = (await inputAssets(
       buildStep,
       sortLibraryAssets: sortAssets,
     )).libraryAssets;
-
-    await validateBuildAssets(buildStep);
 
     final source = await generator.generateMergedContent(
       _combineStreams(buildStep, libraryAssets),

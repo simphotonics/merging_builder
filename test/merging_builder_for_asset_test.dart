@@ -1,12 +1,11 @@
 import 'dart:async';
 
-import 'package:build/src/asset_id.dart';
-import 'package:build/src/build_step.dart';
+import 'package:build/build.dart';
 import 'package:build_test/build_test.dart' show testBuilder;
+import 'package:logging/logging.dart';
 import 'package:merging_builder/merging_builder.dart'
     show MergingBuilderForAsset, MergingGenerator;
 import 'package:quote_buffer/quote_buffer.dart' show Quote;
-
 import 'package:test/test.dart';
 
 class const SourceGenerator() extends MergingGenerator<List<String>> {
@@ -42,6 +41,29 @@ void main() {
   );
 
   group('merging builder for asset:', () {
+    test('invalid output', () {
+      final builder = MergingBuilderForAsset(
+        inputFiles: 'lib/input/*.txt',
+        outputFile: 'lib/input/fruits.txt',
+        generator: const SourceGenerator(),
+        footer: '// ---> footer <---',
+      );
+
+      expect(builder.hasInvalidInputOutput(), true);
+    });
+    test('valid output', () {
+      final builder = MergingBuilderForAsset(
+        inputFiles: 'lib/input/*.txt',
+        outputFile: 'lib/output/output.txt',
+        generator: const SourceGenerator(),
+        footer: '// ---> footer <---',
+      );
+
+      expect(builder.hasInvalidInputOutput(), false);
+    });
+  });
+
+  group('merging builder for asset:', () {
     test('buildExtensions', () {
       expect(builder.buildExtensions, {
         r'lib/$lib$': ['lib/output/output.txt'],
@@ -50,7 +72,6 @@ void main() {
     test('merged output', () async {
       await testBuilder(
         builder,
-
         {
           'a|lib/input/fruits.txt': 'apple, orange',
           'a|lib/input/vegetables.txt': 'carrot, tomatoe',
@@ -69,6 +90,45 @@ void main() {
         rootPackage: 'a',
         verbose: true,
       );
+    });
+    test('conflicting input', () async {
+      final builder = MergingBuilderForAsset(
+        inputFiles: 'lib/input/*.txt',
+        outputFile: 'lib/input/fruits.txt',
+        generator: const SourceGenerator(),
+        footer: '// ---> footer <---',
+      );
+
+      final records = <LogRecord>[];
+
+     // try {
+        await testBuilder(
+          builder,
+          {
+            'a|lib/input/fruits.txt': 'apple, orange',
+            'a|lib/input/vegetables.txt': 'carrot, tomatoe',
+          },
+          rootPackage: 'a',
+          //verbose: true,
+          onLog: (record) {
+            records.add(record);
+          },
+        );
+        expect(
+          records.any(
+            (record) =>
+                record.level >= Level.SEVERE &&
+                record.message.contains(
+                  r"The input 'lib/input/fruits.txt' "
+                  "will be overwritten by the output 'lib/input/fruits.txt'.",
+                ),
+          ),
+          isTrue,
+        );
+      // } catch (e) {
+      //   print(e.runtimeType);
+      //   expect(e, isA<int>());
+      // }
     });
   });
 }
