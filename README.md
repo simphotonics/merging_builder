@@ -43,14 +43,19 @@ as *dependencies* in the file `pubspec.yaml`, see [example].
 `GeneratorForAnnotation`,`GeneratorForAsset`, `MergingGenerator`,
  or `MergingGeneratorForAnnotation`.
 
-3. Builders are typically placed in a file named `builder.dart` located in
-   the folder `lib`. Note that `MergingBuilderForAnnotation` and
-   `GroupBuilderForAnnotation` only process dart libraries (other input files
-   are skipped).
+3. For each custom builder define a builder factory, a function with
+   signature `Builder Function(BuilderOptions options)`.
+   Builder factories are typically placed in a file named `builder.dart`
+   located in the folder `lib`.
 
-   The builder definition includes default [`BuilderOptions`][BuilderOptions]
-    that can be overwritten by the user of the builder by specifying
-    them explicitly in their local file `build.yaml`.
+   Note that `MergingBuilderForAnnotation` and
+   `GroupBuilderForAnnotation` only process dart libraries. (Other input files
+   are skipped since they cannot possibly contain annotated
+   top-level Dart elements).
+
+   The builder factory includes default [`BuilderOptions`][BuilderOptions]
+    that can be overwritten by the user of the builder (by specifying
+    them in their local file `build.yaml`).
 
    ```Dart
     import 'package:build/build.dart';
@@ -101,7 +106,9 @@ as *dependencies* in the file `pubspec.yaml`, see [example].
       );
     }
    ```
-4. Add a builder configuration:  The build extensions for
+4. Add a builder configuration file named `build.yaml`, located in the builder
+package root directory. It import availabe builders and list their build
+extensions. Note that build extensions for
 merging builders must be specified using the notation
 available for *synthetic input*: lib/$lib$, package/$package$,
 test/$test$, web/$web$.
@@ -130,8 +137,10 @@ The following steps are performed in the package that is using the custom builde
 [`build_runner`][build_runner] as a *dev_dependencies* in your `pubspec.yaml`
 file.
 
-2. This step is optional. Add the builder to the list of known builders
-to enable/disable it and to configure the available options (thus overwriting the default builder values).
+2. This step is optional. In the root directory of the user package add a file
+named `build.yaml`. List the required builders provided by the builder package
+in order to enable/disable them and to
+configure the available options (thus overwriting the default builder values).
 A sample `build.yaml` file is shown below.
 
     ```Yaml
