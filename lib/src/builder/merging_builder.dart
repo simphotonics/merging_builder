@@ -1,8 +1,6 @@
 import 'package:build/build.dart';
 import 'package:directed_graph/directed_graph.dart';
 import 'package:exception_templates/exception_templates.dart';
-import 'package:file/file.dart' show File;
-import 'package:file/local.dart';
 import 'package:glob/glob.dart';
 import 'package:path/path.dart' as path;
 

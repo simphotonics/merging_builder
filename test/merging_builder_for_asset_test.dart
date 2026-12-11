@@ -101,30 +101,30 @@ void main() {
 
       final records = <LogRecord>[];
 
-     // try {
-        await testBuilder(
-          builder,
-          {
-            'a|lib/input/fruits.txt': 'apple, orange',
-            'a|lib/input/vegetables.txt': 'carrot, tomatoe',
-          },
-          rootPackage: 'a',
-          //verbose: true,
-          onLog: (record) {
-            records.add(record);
-          },
-        );
-        expect(
-          records.any(
-            (record) =>
-                record.level >= Level.SEVERE &&
-                record.message.contains(
-                  r"The input 'lib/input/fruits.txt' "
-                  "will be overwritten by the output 'lib/input/fruits.txt'.",
-                ),
-          ),
-          isTrue,
-        );
+      // try {
+      await testBuilder(
+        builder,
+        {
+          'a|lib/input/fruits.txt': 'apple, orange',
+          'a|lib/input/vegetables.txt': 'carrot, tomatoe',
+        },
+        rootPackage: 'a',
+        //verbose: true,
+        onLog: (record) {
+          records.add(record);
+        },
+      );
+      expect(
+        records.any(
+          (record) =>
+              record.level >= Level.SEVERE &&
+              record.message.contains(
+                r"The input 'lib/input/fruits.txt' "
+                "will be overwritten by the output 'lib/input/fruits.txt'.",
+              ),
+        ),
+        isTrue,
+      );
       // } catch (e) {
       //   print(e.runtimeType);
       //   expect(e, isA<int>());
