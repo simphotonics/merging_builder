@@ -15,7 +15,7 @@ class MergingBuilderForAsset<T> extends MergingBuilder with SourceEmitter {
     required super.outputFile,
     super.header,
     super.footer,
-    super.sortAssets,
+    super.sortLibraryAssets,
     super.formatter,
     super.generatedBy,
   });
@@ -36,7 +36,10 @@ class MergingBuilderForAsset<T> extends MergingBuilder with SourceEmitter {
       return;
     }
 
-    final assets = await inputAssets(buildStep, sortLibraryAssets: sortAssets);
+    final assets = await inputAssets(
+      buildStep,
+      sortLibraryAssets: sortLibraryAssets,
+    );
 
     log.info('Found input non-libraries: ${assets.nonLibraryAssets}');
     log.info('Found input libraries: ${assets.libraryAssets}');

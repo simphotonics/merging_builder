@@ -18,7 +18,7 @@ class MergingBuilderForAnnotation<T, A> extends MergingBuilder
     super.header,
     super.generatedBy,
     super.footer,
-    super.sortAssets = false,
+    super.sortLibraryAssets = false,
     super.formatter,
   });
 
@@ -39,7 +39,7 @@ class MergingBuilderForAnnotation<T, A> extends MergingBuilder
 
     final libraryAssets = (await inputAssets(
       buildStep,
-      sortLibraryAssets: sortAssets,
+      sortLibraryAssets: sortLibraryAssets,
     )).libraryAssets;
 
     log.info('Found input libraries: $libraryAssets');

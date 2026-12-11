@@ -51,9 +51,9 @@ abstract class MergingBuilder({
   /// * Defaults to false.
   /// * If a file B includes a file A, then A will be appear
   ///   before B.
-  /// * An error is thrown if [sortAssets] is `true` and
+  /// * An error is thrown if [sortLibraryAssets] is `true` and
   /// a dependency cycle is detected.
-  final bool sortAssets = false,
+  final bool sortLibraryAssets = false,
 }) extends Builder {
   /// Returns the map {extension of input files: extension of output files}.
   ///
@@ -151,7 +151,7 @@ abstract class MergingBuilder({
         for (final importedLibrary in fragment.importedLibraries) {
           final uri = importedLibrary.uri;
           switch (uri.scheme) {
-            case 'package' || 'asset':
+            case String scheme when (scheme == 'package' || scheme == 'asset'):
               final importedAssetId = AssetId.resolve(uri, from: assetId);
               graph.addEdge(assetId, importedAssetId);
               // Recursive call. Check if assetId exists!
@@ -172,7 +172,7 @@ abstract class MergingBuilder({
     }
 
     for (final libraryAsset in libraryAssets) {
-      addAssetVertex(libraryAsset);
+      await addAssetVertex(libraryAsset);
     }
 
     final result = graph.reverseQuasiTopologicalOrdering(
@@ -201,7 +201,7 @@ abstract class MergingBuilder({
         expectedState:
             'Input files must not include each other. '
             'Alternatively, consider setting the builder parameter '
-            '<sortAssets: false>. Also see builder.yaml.',
+            '<sortLibraryAssets: false>. See builder.yaml.',
         invalidState: invalidState,
       );
     }

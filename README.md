@@ -71,7 +71,7 @@ as *dependencies* in the file `pubspec.yaml`, see [example].
         'output_file': 'lib/src/output/researcher_names.dart',
         'header': '// DO NOT MODIFY',
         'footer': '',
-        'sort_assets': true,
+        'sort_library_assets': true,
       });
 
       // Apply the options the user set in the build.yaml file.
@@ -83,7 +83,7 @@ as *dependencies* in the file `pubspec.yaml`, see [example].
         outputFile: userOptions.config['output_file'],
         header: userOptions.config['header'],
         footer: userOptions.config['footer'],
-        sortAssets: userOptions.config['sort_assets'],
+        sortLibraryAssets: userOptions.config['sort_library_assets'],
       );
     }
 
