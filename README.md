@@ -44,7 +44,11 @@ as *dependencies* in the file `pubspec.yaml`, see [example].
  or `MergingGeneratorForAnnotation`.
 
 3. Builders are typically placed in a file named `builder.dart` located in
-   the folder `lib`. The builder definition includes default [`BuilderOptions`][BuilderOptions]
+   the folder `lib`. Note that `MergingBuilderForAnnotation` and
+   `GroupBuilderForAnnotation` only process dart libraries (other input files
+   are skipped).
+
+   The builder definition includes default [`BuilderOptions`][BuilderOptions]
     that can be overwritten by the user of the builder by specifying
     them explicitly in their local file `build.yaml`.
 
