@@ -39,7 +39,7 @@ To set up a build system the following steps are required:
 [`build`][build], and [`source_gen`][source_gen]
 as *dependencies* in the file `pubspec.yaml`, see [example].
 
-2. Define a custom generator by extending one of the abstract classes: </br/>
+2. Define a custom generator by extending one of the abstract classes: <br/>
 `GeneratorForAnnotation`,`GeneratorForAsset`, `MergingGenerator`,
  or `MergingGeneratorForAnnotation`.
 
