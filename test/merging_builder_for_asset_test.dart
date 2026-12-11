@@ -40,7 +40,7 @@ void main() {
     footer: '// ---> footer <---',
   );
 
-  group('merging builder for asset:', () {
+  group('merging builder:', () {
     test('invalid output', () {
       final builder = MergingBuilderForAsset(
         inputFiles: 'lib/input/*.txt',
@@ -125,10 +125,6 @@ void main() {
         ),
         isTrue,
       );
-      // } catch (e) {
-      //   print(e.runtimeType);
-      //   expect(e, isA<int>());
-      // }
     });
   });
 }
