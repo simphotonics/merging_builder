@@ -15,7 +15,7 @@ The library [`merging_builder`][merging_builder]
 includes the following builder classes:
 
 * Merging builders read *several input files* and write
-merged output to *one output file* to a custom location, e.g. <br/>
+merged output to *one output file* to a custom location: <br/>
 `lib/src/input/*.yaml -> lib/src/output/merged_output.dart`
 
 * Group capture builders read input files and
