@@ -106,8 +106,8 @@ as *dependencies* in the file `pubspec.yaml`, see [example].
       );
     }
    ```
-4. Add a builder configuration file named `build.yaml`, located in the builder
-package root directory. It import availabe builders and list their build
+4. Add a builder configuration file named `build.yaml` to the "builder
+package" root directory. Import available builders and list their build
 extensions. Note that build extensions for
 merging builders must be specified using the notation
 available for *synthetic input*: lib/$lib$, package/$package$,
@@ -115,12 +115,14 @@ test/$test$, web/$web$.
 
     ```Yaml
     builders:
+      # A merging builder
       add_names_builder:
         import: "package:researcher_builder/builder.dart"
         builder_factories: ["addNamesBuilder"]
         build_extensions: {"lib/$lib$": ["lib/src/output/researche_names.dart"]}
         auto_apply: root_package
         build_to: source
+      # A group capture builder
       assistant_builder:
         import: "package:researcher_builder/builder.dart"
         builder_factories: ["assistantBuilder"]
