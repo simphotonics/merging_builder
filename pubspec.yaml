@@ -11,8 +11,8 @@ topics:
   - builder
   - build-runner
   - code-generator
-  - aggregating builder
-  - merging builder
+  - aggregating-builder
+  - merging-builder
 
 environment:
   sdk: '^3.13.0'
