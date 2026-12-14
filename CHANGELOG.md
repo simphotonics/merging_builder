@@ -1,4 +1,9 @@
 
+## 2.1.0
+- Changed the signature of `generateForAsset` in `GeneratorForAsset`. The
+parameter `AssetId` inputId was removed since it can be retrieved using
+`final inputId = buildStep.inputId;`
+
 ## 2.0.0
  - Breaking changes:
    * Removed `BuildLocation`, `SyntheticBuilder`, `StandaloneBuilder`.
