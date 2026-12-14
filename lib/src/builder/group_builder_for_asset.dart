@@ -25,7 +25,7 @@ class GroupBuilderForAsset({
     final inputId = buildStep.inputId;
 
     log.fine('Running ${generator.runtimeType} on: ${inputId.path}.');
-    final source = await generator.generateForAsset(buildStep, inputId);
+    final source = await generator.generateForAsset(buildStep);
 
     final output = outputId(buildStep);
 

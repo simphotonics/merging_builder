@@ -1,4 +1,3 @@
-import 'package:build/src/asset_id.dart';
 import 'package:build/src/build_step.dart';
 import 'package:build_test/build_test.dart' show testBuilder;
 import 'package:merging_builder/merging_builder.dart'
@@ -7,8 +6,8 @@ import 'package:test/test.dart';
 
 class const YamlGenerator() extends GeneratorForAsset {
   @override
-  Future<String> generateForAsset(BuildStep buildStep, AssetId assetId) async {
-    final topics = await buildStep.readAsString(assetId);
+  Future<String> generateForAsset(BuildStep buildStep) async {
+    final topics = await buildStep.readAsString(buildStep.inputId);
     if (topics.isEmpty) {
       return '';
     }
@@ -23,7 +22,7 @@ class const YamlGenerator() extends GeneratorForAsset {
 
 void main() {
   final builder = GroupBuilderForAsset(
-    inputFiles: 'lib/input/{{}}.txt',
+    inputFiles: '^lib/input/{{}}.txt',
     outputFiles: 'lib/output/{{}}.yaml',
     generator: const YamlGenerator(),
     formatter: bypassFormatter,
@@ -35,7 +34,7 @@ void main() {
   group('group builder for asset:', () {
     test('buildExtensions', () {
       expect(builder.buildExtensions, {
-        'lib/input/{{}}.txt': ['lib/output/{{}}.yaml'],
+        '^lib/input/{{}}.txt': ['lib/output/{{}}.yaml'],
       });
     });
     test('output', () async {
