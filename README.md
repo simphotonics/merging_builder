@@ -158,7 +158,7 @@ A sample `build.yaml` file is shown below.
             options:
               input_files: 'lib/src/input/*.dart'
               output_file: 'lib/src/output/researchers.dart'
-              sort_assets: true
+              sort_library_assets: true
               header: '// Header specified in build.yaml.'
               footer: '// Footer specified in build.yaml.'
           # A group builder. Supports group capture notation {{}}
@@ -188,7 +188,7 @@ This option may be useful when
 generating code that needs to list variables or call functions in order
 of dependence.
 To enable topological sorting set the constructor parameter
-`sortAsset: true`. Note: If sorting of input assets is enabled,
+`sortLibraryAssets: true`. Note: If sorting of input assets is enabled,
 input files must *not* include each other directly or indirectly.
 
 
@@ -199,7 +199,9 @@ and generate corresponding output files for each input file.
 
 The input file path (builder constructor parameter `inputFiles`) may include
 one group capture construct `{{}}`. If it does, then `outputFiles` must also
-capture exactly one group.
+capture exactly one group. The caret symbol at the start of a path: `^dir/...`
+ensure that only paths starting with `dir` will match.
+
 
 ## Examples
 
