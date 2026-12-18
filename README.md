@@ -53,82 +53,85 @@ as *dependencies* in the file `pubspec.yaml`, see [example].
    are skipped since they cannot possibly contain annotated
    top-level Dart elements).
 
-   The builder factory includes default [`BuilderOptions`][BuilderOptions]
+    The builder factory includes default [`BuilderOptions`][BuilderOptions]
     that can be overwritten by the user of the builder (by specifying
     them in their local file `build.yaml`).
 
-   ```Dart
-    import 'package:build/build.dart';
-    import 'package:merging_builder/merging_builder.dart';
+    ```Dart
+     import 'package:build/build.dart';
+     import 'package:merging_builder/merging_builder.dart';
 
-    import 'src/generators/add_names_generator.dart';
-    import 'src/generators/assistant_generator.dart';
+     import 'src/generators/add_names_generator.dart';
+     import 'src/generators/assistant_generator.dart';
 
-    // Merging builders may specify input using the wildcard character `*`.
-    Builder addNamesBuilder(BuilderOptions options) {
-      return MergingBuilderForAnnotation<List<String>, AddNames>(
-        generator: AddNamesGenerator(),
-        inputFiles: options.config['input_files'],
-        outputFile: options.config['output_file'],
-        header: options.config['header'],
-        footer: options.config['footer'],
-        sortLibraryAssets: options.config['sort_library_assets'],
-      );
-    }
+     // Merging builders may specify input using the wildcard character `*`.
+     Builder addNamesBuilder(BuilderOptions options) {
+       return MergingBuilderForAnnotation<List<String>, AddNames>(
+         generator: AddNamesGenerator(),
+         inputFiles: options.config['input_files'],
+         outputFile: options.config['output_file'],
+         header: options.config['header'],
+         footer: options.config['footer'],
+         sortLibraryAssets: options.config['sort_library_assets'],
+       );
+     }
 
-    // Group builders may specify input using the group capture notation `{{}}`.
-    Builder assistantBuilder(BuilderOptions options) {
-      return GroupBuilderForAnnotation(
-        generator: AssistantGenerator(),
-        inputFiles: options.config['input_files'],
-        outputFiles: options.config['output_files'],
-        header: options.config['header'],
-        footer: options.config['footer'],
-      );
-    }
-   ```
+     // Group builders may specify input using the group capture notation `{{}}`.
+     Builder assistantBuilder(BuilderOptions options) {
+       return GroupBuilderForAnnotation(
+         generator: AssistantGenerator(),
+         inputFiles: options.config['input_files'],
+         outputFiles: options.config['output_files'],
+         header: options.config['header'],
+         footer: options.config['footer'],
+       );
+     }
+    ```
+
 4. Add a builder configuration file named `build.yaml` to the "builder
 package" root directory. Import available builders and list their build
 extensions and default options. The default options are converted to a
 [`BuilderOptions`][BuilderOptions] object and passed to the builder factory
-(see previous step).
-
+(see previous step). <br/>
 Note that build extensions for
 merging builders must be specified using the notation
-available for *synthetic input*: lib/$lib$, package/$package$,
-test/$test$, web/$web$.
+available for *synthetic input*:
+   * lib/\$lib\$
+   * package/\$package\$
+   * test/\$test\$
+   * web/\$web\$
 
-    ```Yaml
-    builders:
-      # A merging builder
-      add_names_builder:
-        import: "package:researcher_builder/builder.dart"
-        builder_factories: ["addNamesBuilder"]
-        build_extensions: {"lib/$lib$": ["lib/src/output/researche_names.dart"]}
-        auto_apply: root_package
-        build_to: source
-        defaults:
-        options:
-          input_files: 'lib/src/input/*.dart'
-          output_file: 'lib/src/output/researcher_names.dart'
-          header: '// DO NOT MODIFY'
-          footer: ''
-          sort_library_assets: false
+ ```Yaml
+  builders:
+    # A merging builder
+    add_names_builder:
+      import: "package:researcher_builder/builder.dart"
+      builder_factories: ["addNamesBuilder"]
+      build_extensions: {"lib/$lib$": ["lib/src/output/researche_names.dart"]}
+      auto_apply: root_package
+      build_to: source
+      defaults:
+      options:
+        input_files: 'lib/src/input/*.dart'
+        output_file: 'lib/src/output/researcher_names.dart'
+        header: '// DO NOT MODIFY'
+        footer: ''
+        sort_library_assets: false
+    # A group capture builder
+    assistant_builder:
+      import: "package:researcher_builder/builder.dart"
+      builder_factories: ["assistantBuilder"]
+      build_extensions: {"lib/src/input/{{}}.dart": ["lib/src/output/{{}}.dart"]}
+      auto_apply: root_package
+      build_to: source
+      defaults:
+      options:
+        input_files: 'lib/src/input/{{}}.dart'
+        output_files: 'lib/src/output/{{}}_assistant.dart'
+        header: '// DO NOT MODIFY'
+        footer: ''
+   ```
 
-      # A group capture builder
-      assistant_builder:
-        import: "package:researcher_builder/builder.dart"
-        builder_factories: ["assistantBuilder"]
-        build_extensions: {"lib/src/input/{{}}.dart": ["lib/src/output/{{}}.dart"]}
-        auto_apply: root_package
-        build_to: source
-        defaults:
-        options:
-          input_files: 'lib/src/input/{{}}.dart'
-          output_files: 'lib/src/output/{{}}_assistant.dart'
-          header: '// DO NOT MODIFY'
-          footer: ''
-    ```
 
 ### 2. User Package Setup
 
@@ -146,30 +149,29 @@ in order to enable/disable them and to
 configure the available options (thus overwriting the default builder options).
 A sample `build.yaml` file is shown below.
 
-    ```Yaml
-    targets:
-      $default:
-        builders:
-          # A merging builder. Supports the "*" wildcard symbol.
-          researcher_builder|add_names_builder:
-            enabled: true
-            # Only run this builder on the specified input.
-            # generate_for:
-            #   - lib/*.dart
-            options:
-              input_files: 'lib/src/input/*.dart'
-              output_file: 'lib/src/output/researchers.dart'
-              sort_library_assets: true
-              header: '// Header specified in build.yaml.'
-              footer: '// Footer specified in build.yaml.'
-          # A group builder. Supports group capture notation {{}}
-          researcher_builder|assistant_builder:
-            enabled: true
-            options:
-              input_files: 'lib/src/input/{{}}.dart'
-              output_files: 'lib/src/output/{{}}_assistant.dart'
-
-    ```
+  ```Yaml
+   targets:
+     $default:
+       builders:
+         # A merging builder. Supports the "*" wildcard symbol.
+         researcher_builder|add_names_builder:
+           enabled: true
+           # Only run this builder on the specified input.
+           # generate_for:
+           #   - lib/*.dart
+           options:
+             input_files: 'lib/src/input/*.dart'
+             output_file: 'lib/src/output/researchers.dart'
+             sort_library_assets: true
+             header: '// Header specified in build.yaml.'
+             footer: '// Footer specified in build.yaml.'
+         # A group builder. Supports group capture notation {{}}
+         researcher_builder|assistant_builder:
+           enabled: true
+           options:
+             input_files: 'lib/src/input/{{}}.dart'
+             output_files: 'lib/src/output/{{}}_assistant.dart'
+  ```
 
 3. Initiate the build process by using the command:
    ```console
