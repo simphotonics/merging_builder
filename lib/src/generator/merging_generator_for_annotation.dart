@@ -11,7 +11,7 @@ abstract class const MergingGeneratorForAnnotation<T, A>()
     extends GeneratorForAnnotation<A> {
   /// Generates a stream of objects of type [T]. Each value of [T] is
   /// calculated by calling [generateStreamItemForAnnotatedElement].
-  Stream<T> generateStream(LibraryReader library, BuildStep buildStep) async* {
+  Stream<T> stream(LibraryReader library, BuildStep buildStep) async* {
     for (final annotatedElement in library.annotatedWith(typeChecker)) {
       yield generateStreamItemForAnnotatedElement(
         annotatedElement.element,
@@ -21,8 +21,7 @@ abstract class const MergingGeneratorForAnnotation<T, A>()
     }
   }
 
-  /// Returns an object of type [T] that will be added to the [Stream]
-  /// emitted by [generateStream].
+  /// Returns an object of type [T] that will be added to [stream].
   ///
   /// * Override this method in classes extending
   ///   [MergingGeneratorForAnnotation].
@@ -40,7 +39,7 @@ abstract class const MergingGeneratorForAnnotation<T, A>()
   /// [MergingGeneratorForAnnotation].
   /// * Note: [stream] contains objects generated for all annotated elements
   /// found in all files that match the input `Glob` of the builder.
-  FutureOr<String> generateMergedContent(Stream<T> stream);
+  FutureOr<String> generateMergedContent(Stream<T> stream, BuildStep buildStep);
 
   @override
   FutureOr<String> generateForAnnotatedElement(
