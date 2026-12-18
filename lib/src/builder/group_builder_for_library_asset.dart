@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:build/build.dart';
-import 'package:source_gen/source_gen.dart'
-    show GeneratorForAnnotation, LibraryReader;
 
 import '../emitter/source_emitter.dart';
+import '../generator/generator_for_library_asset.dart';
 import 'group_builder.dart';
 
 /// Builder that uses capture group syntax and attempts to
@@ -12,8 +11,8 @@ import 'group_builder.dart';
 ///
 /// The builder does not write an output file if the generated content is
 /// an empty string.
-class GroupBuilderForAnnotation<A>({
-  required final GeneratorForAnnotation<A> generator,
+class GroupBuilderForLibraryAsset<A, T>({
+  required final GeneratorForLibraryAsset<A, T> generator,
   required super.inputFiles,
   required super.outputFiles,
   super.header,
@@ -31,10 +30,13 @@ class GroupBuilderForAnnotation<A>({
       '|-> allowed outputs: ${buildStep.allowedOutputs}',
     );
     if (await resolver.isLibrary(inputId)) {
-      final library = LibraryReader(await resolver.libraryFor(inputId));
       // Calling generator.generate.
       log.fine('Running ${generator.runtimeType} on: $inputId.');
-      final source = await generator.generate(library, buildStep);
+
+      final source = await generator.generateForAsset(
+        generator.stream(buildStep),
+        buildStep,
+      );
 
       final output = outputId(buildStep);
 
