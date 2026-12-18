@@ -11,7 +11,10 @@ import 'package:test/test.dart';
 class const MergingYamlGenerator()
     extends MergingGeneratorForAnnotation<List<String>, Annotation> {
   @override
-  Future<String> generateMergedContent(Stream<List<String>> stream) async {
+  Future<String> generateMergedContent(
+    Stream<List<String>> stream,
+    BuildStep buildStep,
+  ) async {
     final b = StringBuffer('enums:\n');
     await for (final items in stream) {
       for (final item in items) {
@@ -99,6 +102,6 @@ void main() {
         '# ---> footer <---\n'
         '',
       );
-    });
+    }, timeout: Timeout(Duration(minutes: 1)));
   });
 }

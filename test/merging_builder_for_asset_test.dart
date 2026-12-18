@@ -10,7 +10,10 @@ import 'package:test/test.dart';
 
 class const SourceGenerator() extends MergingGenerator<List<String>> {
   @override
-  Future<String> generateMergedContent(Stream<List<String>> stream) async {
+  Future<String> generateMergedContent(
+    Stream<List<String>> stream,
+    BuildStep buildStep,
+  ) async {
     final b = StringBuffer();
     int i = 0;
     await for (final items in stream) {
