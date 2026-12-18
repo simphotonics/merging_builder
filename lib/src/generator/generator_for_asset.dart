@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:build/build.dart' show BuildStep;
 import 'package:source_gen/source_gen.dart';
 
-/// Generator reading an asset that may not necessarily be a Dart file.
+/// Generator processing an asset that may not necessarily be a Dart file.
 abstract class const GeneratorForAsset() extends Generator {
   /// Returns content generated for `buildStep.inputAsset`.
   /// ```
