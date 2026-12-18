@@ -49,6 +49,7 @@ class MergingBuilderForAsset<T> extends MergingBuilder with SourceEmitter {
         buildStep,
         assets.nonLibraryAssets.followedBy(assets.libraryAssets),
       ),
+      buildStep,
     );
 
     final output = outputId(buildStep);
