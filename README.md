@@ -202,8 +202,10 @@ and generate corresponding output files for each input file.
 
 The input file path (builder constructor parameter `inputFiles`) may include
 one group capture construct `{{}}`. If it does, then `outputFiles` must also
-capture exactly one group. The caret symbol at the start of a path: `^dir/...`
-ensure that only paths starting with `dir` will match.
+capture exactly one group.
+
+Add the caret symbol at the start of a path: `^dir/...` to
+ensure that only paths starting with `dir` will match. 
 
 
 ## Examples
