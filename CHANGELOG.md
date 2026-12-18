@@ -1,4 +1,12 @@
 
+## 2.2.0
+- Renamed `GroupBuilderForAnnotation` -> `GroupBuilderForLibraryAsset`.
+- This builder now requires a `GeneratorForLibraryAsset<A, T>`,
+  which processes all annotations of type `A` found in the input asset and
+  creates a merged output.
+- Renamed method `generateStream` -> `stream`, see
+  `MergingGeneratorForAnnotation`.
+
 ## 2.1.0
 - Changed the signature of `generateForAsset` in `GeneratorForAsset`. The
 parameter `AssetId` inputId was removed since it can be retrieved using

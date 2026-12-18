@@ -49,7 +49,7 @@ as *dependencies* in the file `pubspec.yaml`, see [example].
    located in the folder `lib`.
 
    Note that `MergingBuilderForAnnotation` and
-   `GroupBuilderForAnnotation` only process dart libraries. (Other input files
+   `GroupBuilderForLibraryAsset` only process dart libraries. (Other input files
    are skipped since they cannot possibly contain annotated
    top-level Dart elements).
 
@@ -66,49 +66,34 @@ as *dependencies* in the file `pubspec.yaml`, see [example].
 
     // Merging builders may specify input using the wildcard character `*`.
     Builder addNamesBuilder(BuilderOptions options) {
-      final defaultOptions = BuilderOptions({
-        'input_files': 'lib/src/input/*.dart',
-        'output_file': 'lib/src/output/researcher_names.dart',
-        'header': '// DO NOT MODIFY',
-        'footer': '',
-        'sort_library_assets': true,
-      });
-
-      // Apply the options the user set in the build.yaml file.
-      final userOptions = defaultOptions.overrideWith(options);
-
       return MergingBuilderForAnnotation<List<String>, AddNames>(
         generator: AddNamesGenerator(),
-        inputFiles: userOptions.config['input_files'],
-        outputFile: userOptions.config['output_file'],
-        header: userOptions.config['header'],
-        footer: userOptions.config['footer'],
-        sortLibraryAssets: userOptions.config['sort_library_assets'],
+        inputFiles: options.config['input_files'],
+        outputFile: options.config['output_file'],
+        header: options.config['header'],
+        footer: options.config['footer'],
+        sortLibraryAssets: options.config['sort_library_assets'],
       );
     }
 
     // Group builders may specify input using the group capture notation `{{}}`.
     Builder assistantBuilder(BuilderOptions options) {
-      final defaultOptions = BuilderOptions({
-        'input_files': 'lib/src/input/{{}}.dart',
-        'output_files': 'lib/src/output/{{}}_assistant.dart',
-        'header': '// DO NOT MODIFY',
-        'footer': '',
-      });
-      // Apply the options the user set in the build.yaml file.
-      final userOptions = defaultOptions.overrideWith(options);
       return GroupBuilderForAnnotation(
         generator: AssistantGenerator(),
-        inputFiles: userOptions.config['input_files'],
-        outputFiles: userOptions.config['output_files'],
-        header: userOptions.config['header'],
-        footer: userOptions.config['footer'],
+        inputFiles: options.config['input_files'],
+        outputFiles: options.config['output_files'],
+        header: options.config['header'],
+        footer: options.config['footer'],
       );
     }
    ```
 4. Add a builder configuration file named `build.yaml` to the "builder
 package" root directory. Import available builders and list their build
-extensions. Note that build extensions for
+extensions and default options. The default options are converted to a
+[`BuilderOptions`][BuilderOptions] object and passed to the builder factory
+(see previous step).
+
+Note that build extensions for
 merging builders must be specified using the notation
 available for *synthetic input*: lib/$lib$, package/$package$,
 test/$test$, web/$web$.
@@ -122,6 +107,14 @@ test/$test$, web/$web$.
         build_extensions: {"lib/$lib$": ["lib/src/output/researche_names.dart"]}
         auto_apply: root_package
         build_to: source
+        defaults:
+        options:
+          input_files: 'lib/src/input/*.dart'
+          output_file: 'lib/src/output/researcher_names.dart'
+          header: '// DO NOT MODIFY'
+          footer: ''
+          sort_library_assets: false
+
       # A group capture builder
       assistant_builder:
         import: "package:researcher_builder/builder.dart"
@@ -129,6 +122,12 @@ test/$test$, web/$web$.
         build_extensions: {"lib/src/input/{{}}.dart": ["lib/src/output/{{}}.dart"]}
         auto_apply: root_package
         build_to: source
+        defaults:
+        options:
+          input_files: 'lib/src/input/{{}}.dart'
+          output_files: 'lib/src/output/{{}}_assistant.dart'
+          header: '// DO NOT MODIFY'
+          footer: ''
     ```
 
 ### 2. User Package Setup
@@ -139,10 +138,12 @@ The following steps are performed in the package that is using the custom builde
 [`build_runner`][build_runner] as a *dev_dependencies* in your `pubspec.yaml`
 file.
 
-2. This step is optional. In the root directory of the user package add a file
+2. This step is required if the user of the builder
+wants to modify default builder options.
+In the root directory of the user package add a file
 named `build.yaml`. List the required builders provided by the builder package
 in order to enable/disable them and to
-configure the available options (thus overwriting the default builder values).
+configure the available options (thus overwriting the default builder options).
 A sample `build.yaml` file is shown below.
 
     ```Yaml
