@@ -1,11 +1,12 @@
 export 'src/annotation/annotation.dart';
 export 'src/builder/group_builder.dart';
-export 'src/builder/group_builder_for_annotation.dart';
 export 'src/builder/group_builder_for_asset.dart';
+export 'src/builder/group_builder_for_library_asset.dart';
 export 'src/builder/merging_builder.dart';
 export 'src/builder/merging_builder_for_annotation.dart';
 export 'src/builder/merging_builder_for_asset.dart';
 export 'src/formatter/formatter.dart';
 export 'src/generator/generator_for_asset.dart';
+export 'src/generator/generator_for_library_asset.dart';
 export 'src/generator/merging_generator.dart';
 export 'src/generator/merging_generator_for_annotation.dart';
