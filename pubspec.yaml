@@ -3,7 +3,7 @@ name: merging_builder
 description: Builders and generators for processing multiple input files
   and writing merged output to one single file.
 
-version: 2.2.0
+version: 3.0.0
 
 homepage: https://github.com/simphotonics/merging_builder
 

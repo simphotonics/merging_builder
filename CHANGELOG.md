@@ -1,5 +1,5 @@
 
-## 2.2.0
+## 3.0.0
 - Renamed `GroupBuilderForAnnotation` -> `GroupBuilderForLibraryAsset`.
 - This builder now requires a `GeneratorForLibraryAsset<A, T>`,
   which processes all annotations of type `A` found in the input asset and
